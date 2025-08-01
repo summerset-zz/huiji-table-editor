@@ -169,7 +169,18 @@ export interface MwSubnavParent extends MwSubnavChild {
     textonly?: boolean;
 }
 
-export interface MwQueryResponse {
+export interface MWResponseBase {
+    error?: {
+        code: string;
+        info: string;
+        '*': string;
+    };
+    warnings?: {
+        [key: string]: string;
+    };
+}
+
+export interface MwQueryResponse extends MWResponseBase {
     batchComplete: string;
     query: {
         pages: Record<
@@ -183,8 +194,20 @@ export interface MwQueryResponse {
                         string,
                         { contentmodel: string; contentformat: string; '*': string }
                     >;
-                };
+                }[];
             }
         >;
+    };
+}
+
+export interface MwApiEditResponse extends MWResponseBase {
+    edit: {
+        result: string;
+        pageid: number;
+        title: string;
+        contentmodel: string;
+        oldrevid: number;
+        newrevid: number;
+        newtimestamp: string;
     };
 }

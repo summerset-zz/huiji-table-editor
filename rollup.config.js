@@ -5,7 +5,18 @@ import terser from '@rollup/plugin-terser';
 import postcss from 'rollup-plugin-postcss';
 import del from 'rollup-plugin-delete';
 import analyzer from 'rollup-plugin-analyzer';
+import replace from '@rollup/plugin-replace';
 import fs from 'fs';
+
+// Generate build timestamp in YYMMDD-HHMMSS format
+const now = new Date();
+const year = String(now.getFullYear()).slice(-2);
+const month = String(now.getMonth() + 1).padStart(2, '0');
+const day = String(now.getDate()).padStart(2, '0');
+const hours = String(now.getHours()).padStart(2, '0');
+const minutes = String(now.getMinutes()).padStart(2, '0');
+const seconds = String(now.getSeconds()).padStart(2, '0');
+const buildTime = `${year}${month}${day}-${hours}${minutes}${seconds}`;
 
 export default {
     input: 'src/index.ts',
@@ -24,6 +35,10 @@ export default {
         del({
             targets: 'dist/*',
             verbose: true
+        }),
+        replace({
+            __BUILD_TIME__: JSON.stringify(buildTime),
+            preventAssignment: true
         }),
         resolve({
             browser: true,

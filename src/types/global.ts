@@ -28,5 +28,8 @@ declare global {
         huijiTableEditorConfig?: {
             namespaceIds: number[];
         };
+        $cockpitUtil: {
+            parseForm: (data: Record<string, any>, withBracket?: boolean) => FormData;
+        };
     }
 }
