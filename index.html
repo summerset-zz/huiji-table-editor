@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Huiji Table Editor</title>
+    <link rel="stylesheet" href="dist/styles.css">
+</head>
+<body>
+    <div id="editor-container"></div>
+    
+    <script src="dist/bundle.js"></script>
+    <script>
+        // Initialize the editor when the page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            new HuijiTableEditor('editor-container');
+        });
+    </script>
+</body>
+</html>
