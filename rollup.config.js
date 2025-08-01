@@ -4,14 +4,21 @@ import typescript from '@rollup/plugin-typescript';
 import terser from '@rollup/plugin-terser';
 import postcss from 'rollup-plugin-postcss';
 import del from 'rollup-plugin-delete';
+import analyzer from 'rollup-plugin-analyzer';
+import fs from 'fs';
 
 export default {
     input: 'src/index.ts',
+    external: ['axios', 'handsontable'], // Don't bundle axios or handsontable - use global versions
     output: {
         file: 'dist/huijiTableEditor.js',
         format: 'iife',
         name: 'HuijiTableEditor',
         sourcemap: false,
+        globals: {
+            axios: 'axios', // Map external module to global variable
+            handsontable: 'Handsontable' // Map to global Handsontable
+        }
     },
     plugins: [
         del({
@@ -38,6 +45,15 @@ export default {
             format: {
                 comments: false,
             },
+        }),
+        analyzer({
+            summaryOnly: true,
+            limit: 20,
+            writeTo: (analysisString) => {
+                console.log(analysisString);
+                // Optionally write to file
+                fs.writeFileSync('bundle-analysis.txt', analysisString);
+            }
         }),
     ],
 };
