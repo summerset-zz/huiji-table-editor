@@ -1,0 +1,17 @@
+.hte-outer-container {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.hte-container-top {
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+    align-items: center;
+}
+
+.hte-version-area {
+    font-size: 12px;
+    flex: 1;
+    text-align: right;
+}
