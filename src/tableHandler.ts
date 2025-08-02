@@ -191,7 +191,6 @@ export class TableHandler extends Logger {
     }
 
     async render() {
-        // use handsontable to render the table, inside of this.mainContainer
         if (!this.content) {
             this.warn('未加载数据，无法渲染表格。');
             return;
@@ -225,6 +224,21 @@ export class TableHandler extends Logger {
         hot.addHook('afterChange', () => {
             this.contentChanged = true;
         });
+        window.addEventListener('beforeunload', e => {
+            this.handleBeforeUnload(e as BeforeUnloadEvent);
+        });
+
+        // 修复皮肤z-index问题
+        const style = document.createElement('style');
+        style.textContent = `
+        #skin-root {
+            z-index: 250;
+        }
+        .skin-subnav {
+            z-index: 249;
+        }
+        `;
+        document.head.appendChild(style);
     }
     async save() {
         if (!this.content || !this.renderer) {
@@ -277,10 +291,10 @@ export class TableHandler extends Logger {
         }
     }
     async createNew() {
-        let result = window.confirm(
-            '使用空表格数据(5X5)代替当前页面数据吗？现有的数据将被清空，之后页面将会刷新！'
+        let result = window.prompt(
+            '使用空表格数据(5X5)代替当前页面数据吗？现有的数据将被清空，之后页面将会刷新。\n输入"confirm"以确认操作。'
         );
-        if (result) {
+        if (result?.toLowerCase() == 'confirm') {
             const content: TableFile = {
                 description: '',
                 data: [
@@ -324,6 +338,18 @@ export class TableHandler extends Logger {
                 window.location.reload();
             } catch (error) {
                 this.error('创建新表格数据失败。', error);
+            }
+        }
+    }
+
+    async handleBeforeUnload(e: BeforeUnloadEvent) {
+        if (this.contentChanged) {
+            const confirmResult = window.confirm(
+                '您有未保存的更改，是否离开？如果离开，您的更改将丢失。'
+            );
+            if (!confirmResult) {
+                // 如果用户选择不离开，则阻止默认行为
+                e.preventDefault();
             }
         }
     }

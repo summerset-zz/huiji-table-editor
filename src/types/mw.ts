@@ -63,6 +63,9 @@ export interface RLCONF {
         };
         authorAbout: string;
     };
+
+    wgDiffNewId?: number; // 用于判断是否是diff页面
+    wgDiffOldId?: number; // 用于判断是否是diff页面
 }
 
 // 用于定义写死在页面上的mw.config.values的类型

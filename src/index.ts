@@ -38,6 +38,17 @@ const loadCss = async (href: string): Promise<HTMLLinkElement> => {
         0, 2, 4, 6, 8, 10, 12, 14, 102, 106, 108, 114, 274, 276, 500, 828, 2300, 2302, 3500, 3502,
     ];
 
+    // get current url's search params, same them to a Record<string, string>
+    const searchParams = new URLSearchParams(window.location.search);
+    const searchParamsRecord: Record<string, string> = {};
+    searchParams.forEach((value, key) => {
+        searchParamsRecord[key] = value;
+    });
+
+    if (window.mw.config.values.wgDiffNewId) {
+        return;
+    }
+
     // check window.huijiTableEditorConfig, if not exist, skip
     if (!window.huijiTableEditorConfig) {
         console.warn(

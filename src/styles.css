@@ -3,6 +3,7 @@
     flex-direction: column;
     gap: 6px;
 }
+
 .hte-container-top {
     display: flex;
     flex-direction: row;
