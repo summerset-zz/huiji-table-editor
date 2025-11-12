@@ -20,25 +20,26 @@ const buildTime = `${year}${month}${day}-${hours}${minutes}${seconds}`;
 
 export default {
     input: 'src/index.ts',
-    external: ['axios', 'handsontable'], // Don't bundle axios or handsontable - use global versions
+    external: ['axios', 'handsontable'], // 这两个库的引用视为全局引用
     output: {
         file: 'dist/huijiTableEditor.js',
         format: 'iife',
         name: 'HuijiTableEditor',
         sourcemap: false,
         globals: {
-            axios: 'axios', // Map external module to global variable
-            handsontable: 'Handsontable' // Map to global Handsontable
-        }
+            // 不要打包这两个库
+            axios: 'axios',
+            handsontable: 'Handsontable',
+        },
     },
     plugins: [
         del({
             targets: 'dist/*',
-            verbose: true
+            verbose: true,
         }),
         replace({
             __BUILD_TIME__: JSON.stringify(buildTime),
-            preventAssignment: true
+            preventAssignment: true,
         }),
         resolve({
             browser: true,
@@ -64,11 +65,11 @@ export default {
         analyzer({
             summaryOnly: true,
             limit: 20,
-            writeTo: (analysisString) => {
+            writeTo: analysisString => {
                 console.log(analysisString);
                 // Optionally write to file
                 fs.writeFileSync('bundle-analysis.txt', analysisString);
-            }
+            },
         }),
     ],
 };
